@@ -1,0 +1,20 @@
+# Live UI inspector and source mapping
+
+No drag/drop editor or visual CSS builder. Run actual user app through its supported development command, attach Studio inspector only in opt-in dev mode. Preview app is separately served; source is normal TSX/React code. Support existing projects gradually: controlled Next fixture first, then documented supported configurations.
+
+## Mapping strategy
+1. Phase 0 spike on chosen Next version/bundler. Verify a build-time JSX transform (Babel, SWC-compatible path, or explicitly supported alternative) that annotates supported rendered intrinsic JSX with opaque development-only source IDs and creates map records: normalized repo-relative path, enclosing component/symbol, JSX locator (range + structural key), source hash, transform build ID. Do not expose absolute host paths or source text via DOM. If unsupported configuration, use explicit opt-in source IDs/instrumented fixture or inspector component-level mapping; mark limitations.
+2. Stable ID strategy: persist mapping from source identity/AST structural locator where reliable; distinguish stable manifest node ID from ephemeral element source ID and runtime instance ID. Repeated list items can share source origin; instance key/position only as safe local metadata, no sensitive user values. Conditional rendering, portals, fragments, nested wrappers and compiled components need explicit handling or unknown status.
+3. Preview overlay or inspected app bridge listens to user click in selection mode, resolves closest instrumented ancestor, reports opaque source ID + build/revision, optional safe element tag and breadcrumb. Disable original click while selecting; ordinary preview mode preserves interaction. Keyboard/touch supports selecting and traversing parent.
+4. Studio resolves ID using current build map; rejects stale build/hash, ambiguous wrapper or missing marker rather than selecting wrong source. Offer source picker/list/element ancestor and confidence. App code can be edited normally; fast refresh rebuild maps and invalidates old selection.
+5. Studio inspector shows component/file/range, associated registered node, props names/types (not raw values by default), declared event/handler association backed by evidence, warnings and selection history. User types requested update, creates target task context. No editing DOM styles as if they sync to code; agent patch source and HMR updates preview.
+6. Development-only transforms must be disabled for production; verify build contains no inspector markers/bridge, source map registry, Studio service imports or debug trace transport. Avoid injecting into arbitrary third-party DOM/content.
+
+## Origin and privacy
+Separate preview origin from Studio UI. For iframe/bridge, validate exact origins, source window, session nonce and message schema; never wildcard trust or send arbitrary commands. If preview cannot be embedded due to origin/framing policy, open separate private preview tab and use authenticated bridge; don't bypass site security. Use a narrowly scoped inspect-only channel. No source code, auth cookies, secret values, localStorage dumps, form text or user data in bridge by default. App opened on public deployment must not enable dev inspector.
+
+## UI states
+No running preview, starting, build error, attached, stale mapping, unsupported element, source found, ambiguous, task queued, patch reviewed, refresh and test result. Provide mobile/touch selection and keyboard navigation rather than relying on hover. Lazy load heavy graph/code viewers. Studio can be usable without agent connection via copyable context packet and source links.
+
+## Gate fixtures
+Nested functional components; shared Button used twice; repeated list element with same source; fragments/conditional, simple route navigation, wrapper/third-party unsupported; HMR change/removal/line shift; tampered ID and stale source hash; keyboard and touch; 360/768/desktop viewport; production build inspect marker absence. Verify selected known element maps to expected exact source symbol/range before AI request. No assertion of mapping arbitrary React apps beyond tested subset.

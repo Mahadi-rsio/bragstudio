@@ -1,0 +1,15 @@
+# Phases 8, 9 — database nodes and release readiness
+
+## Phase 8: multi-database operation adapters
+- Implement versioned adapter manifests, named connection records, capabilities (driver/engine specific), env refs, runtime server-only policy and type input/output contracts. Registry descriptor maps native source operation node to connection, tests and allowed dependencies. No universal database interpreter.
+- PostgreSQL native/Drizzle path, SQLite compatible driver and persistent local fixture, MongoDB native driver and disposable collection fixture. Typed CRUD, appropriate error responses, provider-specific feature labels, authorization on protected app mutations. Introspection read-only explicit authorization, timeouts and row caps. No raw SQL or secret access via MCP.
+- Demonstrate one project using two connections, separate node code and contracts. Create connection inspector and safe validation, show missing config/errors honestly. Test each core DB against real disposable target when available. MySQL/Redis after product pilot.
+Gate: independent fixtures for Postgres, SQLite, Mongo, secret absence, permission/invalid input, native app source clean build; available capabilities accurately reported. Unavailable engine not advertised as tested. No cross-engine atomic transaction assumption.
+
+## Phase 9: portability, small SDK, pilot
+- Versioned node/adapter manifest registration docs, import validation, reusable modules (copy ordinary source + manifest + tests; conflict/ID remap review), custom React/function declaration and optional simple workflow scaffold that emits ordinary reviewable TS; avoid necessary runtime dependency.
+- Git workspace/source ZIP download: actual source, custom code, lockfile, README, env.example names and migration files; exclude secrets/cache/traces/node_modules/.git; path/size controls, explicitly include authorized untracked source, validate independent build/start. Normal Git push handled separately by user.
+- Polish original desktop graph and mobile drawers, keyboard access, honest empty/errors/progress, context settings, index status, tutorial for task app. Use onboarding and docs for Codex/Claude/Antigravity and Codespaces; clearly distinguish configured vs verified.
+- Run full tests, client matrix, production dev instrumentation removal, security tests, benchmark with six or more paired tasks and metrics/unknowns. Pilot with 10–20 developers where willing; compare their normal agent workflow, setup overhead, repeated use, payment intent, not just demo excitement.
+- Release notes: supported Next/bundler mappings, metadata vs executable edges, dynamic analysis limits, client support verification, local-only preview or authenticated remote mode, DB support and portability. No marketplace, hosting, AI provider subscription resale, parallel agent swarm or arbitrary code-to-graph promised.
+Gate: exact released fixture can be downloaded and run standalone, all mandatory checks passed or release explicitly held; benchmark reports correctness and real time/token metrics where measured, no invented impact. User decides whether to expand or narrow based on evidence.

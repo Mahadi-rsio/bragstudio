@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bragwave_studio": {
+      "command": "node",
+      "args": ["/absolute/path/to/studio/dist/mcp.js", "--workspace", "/absolute/path/to/project"]
+    }
+  }
+}
